@@ -1,0 +1,26 @@
+# Build every project and run the self tests in QEMU.
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: install toolchains and qemu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends make python3 \
+            gcc gcc-multilib gcc-aarch64-linux-gnu gcc-arm-none-eabi gcc-riscv64-unknown-elf \
+            gcc-m68k-linux-gnu gcc-mips-linux-gnu \
+            qemu-system-arm qemu-system-misc qemu-system-mips qemu-system-x86 opensbi
+      - name: build all projects
+        run: make all
+      - name: run self tests
+        run: make test
+      - name: upload serial logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: out/test-logs

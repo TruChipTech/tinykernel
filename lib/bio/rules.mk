@@ -1,0 +1,4 @@
+LOCAL_DIR := $(GET_LOCAL_DIR)
+INCLUDES += -I$(LOCAL_DIR)/include
+DEFINES += WITH_LIB_BIO=1
+SRCS += $(LOCAL_DIR)/bio.c $(LOCAL_DIR)/mem.c
